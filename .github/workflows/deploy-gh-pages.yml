@@ -31,6 +31,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Create secrets.ts
+        # secrets.ts is gitignored; generate it for CI from a repo secret.
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: |
+          if [ -z "$COINGECKO_API_KEY" ]; then
+            echo "Missing repository secret COINGECKO_API_KEY"
+            echo "Add it under Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+          printf "export const secrets = {\n  coingeckoApiKey: '%s',\n};\n" "$COINGECKO_API_KEY" \
+            > src/environments/secrets.ts
+
       - name: Build
         # Project Pages live at https://<user>.github.io/<repo>/
         run: npm run build -- --configuration production --base-href /crypto-case/
