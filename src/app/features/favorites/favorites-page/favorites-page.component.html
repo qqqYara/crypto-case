@@ -1,0 +1,43 @@
+<div class="space-y-8">
+  <header class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-sm font-medium uppercase tracking-widest text-brand-500">Your watchlist</p>
+      <h1 class="text-3xl font-semibold text-neutral-900 dark:text-white">Favorites</h1>
+    </div>
+    <span class="text-sm text-neutral-400">
+      {{ favoritesCount() }} coin{{ favoritesCount() === 1 ? '' : 's' }} tracked
+    </span>
+  </header>
+
+  <article
+    class="rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900"
+  >
+    @if (hasFavorites()) {
+      <app-market-list
+        [markets]="markets()"
+        [loading]="loading()"
+        [forceFavorites]="true"
+        (selectCoin)="onSelectCoin($event)"
+      />
+    } @else {
+      <div class="flex flex-col items-center gap-3 py-12 text-center">
+        <svg class="h-10 w-10 text-neutral-300 dark:text-neutral-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.9 1-5.8L3.5 9.2l5.9-.9z"
+          />
+        </svg>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          You haven't added any favorites yet.
+        </p>
+        <a
+          routerLink="/"
+          class="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-600"
+        >
+          Browse markets
+        </a>
+      </div>
+    }
+  </article>
+</div>

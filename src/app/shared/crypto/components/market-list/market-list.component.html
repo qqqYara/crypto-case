@@ -1,0 +1,132 @@
+<div class="space-y-4">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="relative flex-1">
+      <svg
+        class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path stroke-linecap="round" d="M21 21l-4.3-4.3" />
+      </svg>
+      <input
+        type="search"
+        [value]="query()"
+        (input)="onSearch($any($event.target).value)"
+        placeholder="Search coin or symbol…"
+        class="w-full rounded-xl border border-neutral-200 bg-white py-2 pl-9 pr-3 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-brand-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white"
+      />
+    </div>
+
+    @if (!forceFavorites()) {
+      <button
+        type="button"
+        class="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition"
+        [class]="
+          favoritesOnly()
+            ? 'border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400'
+            : 'border-neutral-200 text-neutral-500 hover:border-brand-300 dark:border-neutral-800 dark:text-neutral-400'
+        "
+        (click)="toggleFavoritesFilter()"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" [attr.fill]="favoritesOnly() ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.9 1-5.8L3.5 9.2l5.9-.9z"
+          />
+        </svg>
+        Favorites ({{ favoritesCount() }})
+      </button>
+    }
+  </div>
+
+  <div class="max-h-[28rem] space-y-2 overflow-y-auto pr-1">
+    @for (market of filteredMarkets(); track market.id) {
+      <button
+        type="button"
+        class="flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition"
+        [class]="
+          selectedCoinId() === market.id
+            ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/10'
+            : 'border-neutral-200 hover:border-brand-300 dark:border-neutral-800 dark:hover:border-brand-500/40'
+        "
+        (click)="onSelect(market.id)"
+      >
+        <span
+          class="w-6 shrink-0 text-xs font-medium text-neutral-400"
+          [attr.aria-label]="'Rank ' + market.market_cap_rank"
+        >
+          {{ market.market_cap_rank }}
+        </span>
+
+        <img
+          [src]="market.image"
+          [alt]="market.name"
+          class="h-8 w-8 shrink-0 rounded-full"
+          width="32"
+          height="32"
+          loading="lazy"
+        />
+
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-medium text-neutral-900 dark:text-white">{{ market.name }}</p>
+          <p class="text-xs uppercase tracking-wide text-neutral-400">{{ market.symbol }}</p>
+        </div>
+
+        <div class="hidden w-28 shrink-0 sm:block">
+          <app-sparkline
+            [data]="market.sparkline_in_7d?.price ?? []"
+            [positive]="market.price_change_percentage_24h >= 0"
+          />
+        </div>
+
+        <div class="w-24 shrink-0 text-right">
+          <p class="font-medium text-neutral-900 dark:text-white">
+            {{ formatPrice(market.current_price) }}
+          </p>
+          <p
+            class="text-sm"
+            [class]="
+              market.price_change_percentage_24h >= 0
+                ? 'text-brand-600 dark:text-brand-400'
+                : 'text-neutral-400'
+            "
+          >
+            {{ formatPercent(market.price_change_percentage_24h) }}
+          </p>
+        </div>
+
+        <span
+          role="button"
+          tabindex="0"
+          class="shrink-0 rounded-lg p-1.5 transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          [attr.aria-label]="isFavorite(market.id) ? 'Remove from favorites' : 'Add to favorites'"
+          (click)="onToggleFavorite($event, market.id)"
+          (keydown.enter)="onToggleFavorite($event, market.id)"
+        >
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            [attr.fill]="isFavorite(market.id) ? '#f16913' : 'none'"
+            [attr.stroke]="isFavorite(market.id) ? '#f16913' : 'currentColor'"
+            stroke-width="2"
+            [class.text-neutral-400]="!isFavorite(market.id)"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.9 1-5.8L3.5 9.2l5.9-.9z"
+            />
+          </svg>
+        </span>
+      </button>
+    } @empty {
+      @if (!loading()) {
+        <p class="py-6 text-center text-sm text-neutral-400">{{ emptyMessage() }}</p>
+      }
+    }
+  </div>
+</div>
