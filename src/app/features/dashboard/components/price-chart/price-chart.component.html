@@ -1,0 +1,20 @@
+@if (hasData()) {
+  <apx-chart
+    [series]="series()"
+    [chart]="chart"
+    [stroke]="stroke"
+    [fill]="fill"
+    [dataLabels]="dataLabels"
+    [grid]="grid()"
+    [xaxis]="xaxis()"
+    [yaxis]="yaxis()"
+    [tooltip]="tooltip()"
+    [colors]="colors"
+  />
+} @else {
+  <div
+    class="flex h-80 items-center justify-center rounded-xl border border-dashed border-neutral-200 text-sm text-neutral-400 dark:border-neutral-800 dark:text-neutral-500"
+  >
+    No chart data yet.
+  </div>
+}

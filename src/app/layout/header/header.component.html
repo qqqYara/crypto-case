@@ -1,0 +1,145 @@
+<header
+  class="sticky top-0 z-30 border-b border-neutral-200 bg-white/80 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/80"
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
+    <a routerLink="/" class="group flex items-center gap-3">
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white shadow-lg shadow-brand-500/30 transition group-hover:scale-105"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 7h7v7" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-tight">
+        <span class="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-brand-500">
+          Crypto Case
+        </span>
+        <span class="text-lg font-semibold text-neutral-900 dark:text-white">
+          Market&nbsp;Console
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex">
+      <a
+        routerLink="/"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive
+        #dashboardActive="routerLinkActive"
+        class="rounded-lg px-3 py-2 text-sm font-medium transition"
+        [class]="
+          dashboardActive.isActive
+            ? 'bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400'
+            : 'text-neutral-500 hover:text-brand-600 dark:text-neutral-400'
+        "
+      >
+        Dashboard
+      </a>
+      <a
+        routerLink="/favorites"
+        routerLinkActive
+        #favoritesActive="routerLinkActive"
+        class="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition"
+        [class]="
+          favoritesActive.isActive
+            ? 'bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400'
+            : 'text-neutral-500 hover:text-brand-600 dark:text-neutral-400'
+        "
+      >
+        Favorites
+        @if (favoritesCount() > 0) {
+          <span class="rounded-full bg-brand-500 px-1.5 text-xs font-semibold text-white">
+            {{ favoritesCount() }}
+          </span>
+        }
+      </a>
+      <a
+        routerLink="/about"
+        routerLinkActive
+        #aboutActive="routerLinkActive"
+        class="rounded-lg px-3 py-2 text-sm font-medium transition"
+        [class]="
+          aboutActive.isActive
+            ? 'bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400'
+            : 'text-neutral-500 hover:text-brand-600 dark:text-neutral-400'
+        "
+      >
+        About
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <span
+        class="hidden items-center gap-2 rounded-full border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-500 lg:flex dark:border-neutral-800 dark:text-neutral-400"
+      >
+        <span class="relative flex h-2 w-2">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-75"
+          ></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-500"></span>
+        </span>
+        Live · CoinGecko
+      </span>
+
+      <button
+        type="button"
+        class="relative flex h-9 w-16 items-center rounded-full border border-neutral-200 bg-neutral-100 px-1 transition dark:border-neutral-700 dark:bg-neutral-800"
+        role="switch"
+        [attr.aria-checked]="mode() === 'dark'"
+        aria-label="Toggle dark mode"
+        (click)="toggleTheme()"
+      >
+        <span
+          class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-brand-500 shadow-sm transition-transform duration-300 dark:bg-neutral-950 dark:text-brand-400"
+          [class.translate-x-7]="mode() === 'dark'"
+        >
+          @if (mode() === 'dark') {
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+              <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+            </svg>
+          } @else {
+            <svg
+              viewBox="0 0 24 24"
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                stroke-linecap="round"
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"
+              />
+            </svg>
+          }
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="flex items-center gap-1 border-t border-neutral-200 px-6 py-2 md:hidden dark:border-neutral-800">
+    <a
+      routerLink="/"
+      [routerLinkActiveOptions]="{ exact: true }"
+      routerLinkActive="text-brand-600 dark:text-brand-400"
+      class="rounded-lg px-3 py-1.5 text-sm font-medium text-neutral-500 dark:text-neutral-400"
+    >
+      Dashboard
+    </a>
+    <a
+      routerLink="/favorites"
+      routerLinkActive="text-brand-600 dark:text-brand-400"
+      class="rounded-lg px-3 py-1.5 text-sm font-medium text-neutral-500 dark:text-neutral-400"
+    >
+      Favorites ({{ favoritesCount() }})
+    </a>
+    <a
+      routerLink="/about"
+      routerLinkActive="text-brand-600 dark:text-brand-400"
+      class="rounded-lg px-3 py-1.5 text-sm font-medium text-neutral-500 dark:text-neutral-400"
+    >
+      About
+    </a>
+  </nav>
+</header>

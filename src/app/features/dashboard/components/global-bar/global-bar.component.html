@@ -1,0 +1,27 @@
+<div
+  class="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-neutral-200 bg-white px-5 py-3 text-sm dark:border-neutral-800 dark:bg-neutral-900"
+>
+  <span class="flex items-center gap-2 text-neutral-500 dark:text-neutral-400">
+    Market cap 24h
+    <span
+      class="font-semibold"
+      [class]="changeIsPositive() ? 'text-brand-600 dark:text-brand-400' : 'text-neutral-500 dark:text-neutral-400'"
+    >
+      {{ changeLabel() }}
+    </span>
+  </span>
+
+  <span class="hidden h-4 w-px bg-neutral-200 sm:block dark:bg-neutral-700"></span>
+
+  <span class="text-neutral-500 dark:text-neutral-400">
+    Active coins
+    <span class="font-semibold text-neutral-900 dark:text-white">{{ activeCoinsLabel() }}</span>
+  </span>
+
+  <span class="hidden h-4 w-px bg-neutral-200 sm:block dark:bg-neutral-700"></span>
+
+  <span class="text-neutral-500 dark:text-neutral-400">
+    Markets
+    <span class="font-semibold text-neutral-900 dark:text-white">{{ marketsLabel() }}</span>
+  </span>
+</div>

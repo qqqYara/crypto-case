@@ -12,14 +12,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { interval } from 'rxjs';
 
-import { DominanceDonutComponent } from '../components/dominance-donut/dominance-donut.component';
-import { GlobalBarComponent } from '../components/global-bar/global-bar.component';
-import { MarketListComponent } from '../components/market-list/market-list.component';
-import { PriceChartComponent } from '../components/price-chart/price-chart.component';
-import { StatCardComponent } from '../components/stat-card/stat-card.component';
-import { TopMoversComponent } from '../components/top-movers/top-movers.component';
-import { CoingeckoApiService } from '../services/coingecko-api.service';
-import { CoinMarketChart, StatCard } from '../models/crypto.models';
+import { MarketListComponent } from '../../../shared/crypto/components/market-list/market-list.component';
+import { CoingeckoApiService } from '../../../shared/crypto/services/coingecko-api.service';
+import { CoinMarketChart, StatCard } from '../../../shared/crypto/models/crypto.models';
 import {
   CryptoActions,
   selectActiveCoins,
@@ -37,7 +32,12 @@ import {
   selectTopLosers,
   selectTotalMarketCapUsd,
   selectTotalVolumeUsd,
-} from '../store';
+} from '../../../shared/crypto/store';
+import { DominanceDonutComponent } from '../components/dominance-donut/dominance-donut.component';
+import { GlobalBarComponent } from '../components/global-bar/global-bar.component';
+import { PriceChartComponent } from '../components/price-chart/price-chart.component';
+import { StatCardComponent } from '../components/stat-card/stat-card.component';
+import { TopMoversComponent } from '../components/top-movers/top-movers.component';
 
 const REFRESH_INTERVAL_MS = 45_000;
 

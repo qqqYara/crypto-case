@@ -3,8 +3,8 @@ import { Router, RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 
 import { WatchlistService } from '../../../core/watchlist/watchlist.service';
-import { MarketListComponent } from '../components/market-list/market-list.component';
-import { CryptoActions, selectLoading, selectMarkets } from '../store';
+import { MarketListComponent } from '../../../shared/crypto/components/market-list/market-list.component';
+import { CryptoActions, selectLoading, selectMarkets } from '../../../shared/crypto/store';
 
 @Component({
   selector: 'app-favorites-page',
