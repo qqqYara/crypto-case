@@ -27,6 +27,6 @@ export class AboutPageComponent {
     'Interactive 7-day / 30-day / 1-year price charts',
     'Top gainers & losers with inline sparklines',
     'Searchable market list with a persisted favorites watchlist',
-    'Light / dark theme and auto-refreshing data',
+    'Light / dark theme and on-demand data refresh',
   ];
 }

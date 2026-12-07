@@ -88,7 +88,10 @@ export class MarketListComponent {
     });
   }
 
-  formatPercent(value: number): string {
+  formatPercent(value: number | null): string {
+    if (value === null) {
+      return '—';
+    }
     const prefix = value >= 0 ? '+' : '';
     return `${prefix}${value.toFixed(2)}%`;
   }

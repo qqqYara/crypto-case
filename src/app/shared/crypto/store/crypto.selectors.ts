@@ -46,16 +46,22 @@ export const selectMarketsCount = createSelector(
 
 const MOVERS_COUNT = 5;
 
-export const selectTopGainers = createSelector(selectMarkets, (markets): CoinMarket[] =>
-  [...markets]
-    .sort((a, b) => b.price_change_percentage_24h - a.price_change_percentage_24h)
-    .slice(0, MOVERS_COUNT),
+const changeOf = (market: CoinMarket): number => market.price_change_percentage_24h ?? 0;
+
+const selectMarketsWithChange = createSelector(selectMarkets, (markets): CoinMarket[] =>
+  markets.filter((market) => market.price_change_percentage_24h !== null),
 );
 
-export const selectTopLosers = createSelector(selectMarkets, (markets): CoinMarket[] =>
-  [...markets]
-    .sort((a, b) => a.price_change_percentage_24h - b.price_change_percentage_24h)
-    .slice(0, MOVERS_COUNT),
+export const selectTopGainers = createSelector(
+  selectMarketsWithChange,
+  (markets): CoinMarket[] =>
+    [...markets].sort((a, b) => changeOf(b) - changeOf(a)).slice(0, MOVERS_COUNT),
+);
+
+export const selectTopLosers = createSelector(
+  selectMarketsWithChange,
+  (markets): CoinMarket[] =>
+    [...markets].sort((a, b) => changeOf(a) - changeOf(b)).slice(0, MOVERS_COUNT),
 );
 
 export interface DominanceSlice {

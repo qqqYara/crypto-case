@@ -79,7 +79,7 @@
         <div class="hidden w-28 shrink-0 sm:block">
           <app-sparkline
             [data]="market.sparkline_in_7d?.price ?? []"
-            [positive]="market.price_change_percentage_24h >= 0"
+            [positive]="(market.price_change_percentage_24h ?? 0) >= 0"
           />
         </div>
 
@@ -90,7 +90,7 @@
           <p
             class="text-sm"
             [class]="
-              market.price_change_percentage_24h >= 0
+              (market.price_change_percentage_24h ?? 0) >= 0
                 ? 'text-brand-600 dark:text-brand-400'
                 : 'text-neutral-400'
             "

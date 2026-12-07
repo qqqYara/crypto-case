@@ -2,15 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
   effect,
   inject,
   OnInit,
   signal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
-import { interval } from 'rxjs';
 
 import { MarketListComponent } from '../../../shared/crypto/components/market-list/market-list.component';
 import { CoingeckoApiService } from '../../../shared/crypto/services/coingecko-api.service';
@@ -38,8 +35,6 @@ import { GlobalBarComponent } from '../components/global-bar/global-bar.componen
 import { PriceChartComponent } from '../components/price-chart/price-chart.component';
 import { StatCardComponent } from '../components/stat-card/stat-card.component';
 import { TopMoversComponent } from '../components/top-movers/top-movers.component';
-
-const REFRESH_INTERVAL_MS = 45_000;
 
 interface ChartRange {
   label: string;
@@ -70,8 +65,6 @@ const CHART_RANGES: ChartRange[] = [
 export class DashboardPageComponent implements OnInit {
   private readonly store = inject(Store);
   private readonly api: CoingeckoApiService = inject(CoingeckoApiService);
-  private readonly destroyRef = inject(DestroyRef);
-
   readonly markets = this.store.selectSignal(selectMarkets);
   readonly selectedCoin = this.store.selectSignal(selectSelectedCoin);
   readonly selectedCoinId = this.store.selectSignal(selectSelectedCoinId);
@@ -138,10 +131,6 @@ export class DashboardPageComponent implements OnInit {
 
       this.loadChart(coinId, range.days);
     });
-
-    interval(REFRESH_INTERVAL_MS)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.store.dispatch(CryptoActions.loadDashboardData()));
   }
 
   ngOnInit(): void {

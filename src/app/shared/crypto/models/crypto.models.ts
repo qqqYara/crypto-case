@@ -6,7 +6,7 @@ export interface CoinMarket {
   current_price: number;
   market_cap: number;
   market_cap_rank: number;
-  price_change_percentage_24h: number;
+  price_change_percentage_24h: number | null;
   total_volume: number;
   sparkline_in_7d?: {
     price: number[];
